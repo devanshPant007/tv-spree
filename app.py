@@ -105,6 +105,17 @@ MOVIE_TITLES = [
 
 OMDB_CACHE_TTL = 24 * 60 * 60  # 24 hours
 _omdb_cache = {}
+FALLBACK_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "movies.json")
+
+
+def load_fallback_movies():
+    """Bundled snapshot used when OMDb is unreachable or its quota is used up."""
+    try:
+        with open(FALLBACK_FILE, encoding="utf-8") as file:
+            return {movie["query"]: movie for movie in json.load(file)}
+    except Exception as error:
+        print("Could not load fallback movie data:", type(error).__name__)
+        return {}
 
 
 def fetch_movie(title):
@@ -181,17 +192,33 @@ def faq():
 
 @app.route('/api/movies')
 def api_movies():
-    if not os.environ.get("OMDB_API_KEY", "").strip():
-        return jsonify({"movies": [], "error": "OMDB_API_KEY is not configured."}), 503
-
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(fetch_movie, MOVIE_TITLES))
-    movies = [movie for movie, _ in results if movie]
+    by_query = {movie["query"]: movie for movie, _ in results if movie}
     errors = [error for _, error in results if error]
+
+    # Fill any missing OMDb results from the bundled snapshot so the movie
+    # grid works even if the API key is missing or the daily limit is reached.
+    used_fallback = False
+    if len(by_query) < len(MOVIE_TITLES):
+        fallback = load_fallback_movies()
+        for title in MOVIE_TITLES:
+            if title not in by_query and title in fallback:
+                by_query[title] = fallback[title]
+                used_fallback = True
+
+    movies = [by_query[title] for title in MOVIE_TITLES if title in by_query]
     if not movies:
         message = errors[0] if errors else "No movie data available."
         return jsonify({"movies": [], "error": message}), 502
-    return jsonify({"movies": movies})
+    omdb_count = len([movie for movie, _ in results if movie])
+    if omdb_count == len(MOVIE_TITLES):
+        source = "omdb"
+    elif omdb_count == 0:
+        source = "fallback"
+    else:
+        source = "mixed"
+    return jsonify({"movies": movies, "source": source})
 
 
 @app.route('/healthz')
