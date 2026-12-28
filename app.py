@@ -108,15 +108,19 @@ _omdb_cache = {}
 
 
 def fetch_movie(title):
-    """Fetch one movie from OMDb. Results are cached to save the API quota."""
+    """Fetch one movie from OMDb. Returns (movie, error_message).
+
+    Results are cached to save the API quota. Error messages never include
+    the API key or request URL.
+    """
     api_key = os.environ.get("OMDB_API_KEY", "").strip()
     if not api_key:
-        return None
+        return None, "OMDB_API_KEY is not configured."
 
     now = time.time()
     cached = _omdb_cache.get(title)
     if cached and now - cached[0] < OMDB_CACHE_TTL:
-        return cached[1]
+        return cached[1], None
 
     params = urllib.parse.urlencode({"t": title, "apikey": api_key})
     url = "https://www.omdbapi.com/?" + params
@@ -124,11 +128,17 @@ def fetch_movie(title):
         with urllib.request.urlopen(url, timeout=10) as response:
             data = json.loads(response.read().decode("utf-8"))
     except Exception as error:
-        print("OMDb request failed for", title, ":", error)
-        return cached[1] if cached else None
+        print("OMDb request failed for", title, ":", type(error).__name__)
+        if cached:
+            return cached[1], None
+        return None, "Could not reach the OMDb API."
 
     if data.get("Response") != "True":
-        return cached[1] if cached else None
+        reason = data.get("Error") or "Unknown OMDb error."
+        print("OMDb error for", title, ":", reason)
+        if cached:
+            return cached[1], None
+        return None, "OMDb: " + reason
 
     movie = {
         "query": title,
@@ -138,7 +148,7 @@ def fetch_movie(title):
         "imdbID": data.get("imdbID", ""),
     }
     _omdb_cache[title] = (now, movie)
-    return movie
+    return movie, None
 
 
 # --- Routes ---
@@ -169,8 +179,17 @@ def api_movies():
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(fetch_movie, MOVIE_TITLES))
-    movies = [movie for movie in results if movie]
+    movies = [movie for movie, _ in results if movie]
+    errors = [error for _, error in results if error]
+    if not movies:
+        message = errors[0] if errors else "No movie data available."
+        return jsonify({"movies": [], "error": message}), 502
     return jsonify({"movies": movies})
+
+
+@app.route('/healthz')
+def healthz():
+    return jsonify({"status": "ok", "commit": os.environ.get("RENDER_GIT_COMMIT", "local")})
 
 
 @app.route('/login_signup', methods=['GET', 'POST'])
