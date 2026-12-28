@@ -128,10 +128,17 @@ def fetch_movie(title):
         with urllib.request.urlopen(url, timeout=10) as response:
             data = json.loads(response.read().decode("utf-8"))
     except Exception as error:
-        print("OMDb request failed for", title, ":", type(error).__name__)
+        code = getattr(error, "code", None)
+        reason = getattr(error, "reason", None)
+        print("OMDb request failed for", title, ":", type(error).__name__, code, reason)
         if cached:
             return cached[1], None
-        return None, "Could not reach the OMDb API."
+        detail = type(error).__name__
+        if code:
+            detail += " " + str(code)
+        if reason:
+            detail += " " + str(reason)[:80]
+        return None, "Could not reach the OMDb API (" + detail + ")."
 
     if data.get("Response") != "True":
         reason = data.get("Error") or "Unknown OMDb error."
