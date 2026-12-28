@@ -325,7 +325,7 @@ def view_contact_messages():
         flash('Please login to view contact messages.', 'error')
         return redirect(url_for('login_signup'))
 
-    if session.get('username') != 'admin':
+    if session.get('username') != (os.environ.get("ADMIN_USERNAME") or "").strip():
         flash('Unauthorized access.', 'error')
         return redirect(url_for('index'))
 
