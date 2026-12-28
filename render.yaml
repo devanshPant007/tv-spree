@@ -1,0 +1,20 @@
+# Render Blueprint for TV Spree.
+# Creates one free web service that redeploys on every push to main.
+services:
+  - type: web
+    name: tv-spree
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SECRET_KEY
+        generateValue: true
+      - key: OMDB_API_KEY
+        sync: false
+      - key: DB_PATH
+        value: tvspree.db

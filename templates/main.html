@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TV Spree</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styless.css') }}" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <h1>TV Spree</h1>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-content">
+      <h2>Welcome to TV Spree</h2>
+      <p>Your favorite movies, all in one place.</p>
+      <!-- Link to index.html -->
+      <a href="{{ url_for('index') }}">
+        <button>Start Browsing</button>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 TV Spree. All rights reserved.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

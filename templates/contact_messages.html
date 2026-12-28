@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Messages - TV Spree</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 30px 20px;
+      background: #121212;
+      color: #eee;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: #00bcd4;
+      margin-top: 0;
+    }
+    .top-links {
+      margin-bottom: 24px;
+    }
+    .top-links a {
+      color: #00bcd4;
+      margin-right: 16px;
+      text-decoration: none;
+    }
+    .message {
+      background: #1e1e1e;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      border-left: 4px solid #00bcd4;
+    }
+    .message h2 {
+      margin: 0 0 4px;
+      font-size: 1.1rem;
+    }
+    .meta {
+      color: #999;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .message p {
+      margin: 0;
+      white-space: pre-wrap;
+      color: #ddd;
+    }
+    .empty {
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Contact Messages</h1>
+    <div class="top-links">
+      <a href="{{ url_for('index') }}">Back to movies</a>
+      <a href="{{ url_for('logout') }}">Logout ({{ user }})</a>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="message">
+          <h2>{{ message['subject'] }}</h2>
+          <div class="meta">
+            From {{ message['name'] }} ({{ message['email'] }}) &middot; {{ message['submitted_at'] }}
+          </div>
+          <p>{{ message['message'] }}</p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="empty">No contact messages yet.</p>
+    {% endif %}
+  </div>
+</body>
+</html>

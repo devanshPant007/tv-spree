@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Environment files (keep secrets out of Git)
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Local scratch files
+abc
+tempCodeRunnerFile.py
+
+# Course reports and presentations (not part of the web app)
+*.pdf
+*.docx
+*.pptx

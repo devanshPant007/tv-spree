@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TV Spree - FAQ</title>
+<style>
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Background image on entire page */
+    background: 
+      linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), /* dark overlay */
+      url("{{ url_for('static', filename='images/cinema.jpeg') }}") no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    color: #eee;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  #faq {
+    max-width: 700px;
+    width: 100%;
+    background: rgba(0,0,0,0.6); /* semi-transparent black box behind text */
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+    padding: 30px 40px;
+    color: #eee;
+  }
+
+  #faq h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.4rem;
+    color: #00bcd4; /* cyan */
+  }
+
+  .faq-item {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    font-size: 1.15rem;
+    font-weight: 600;
+    padding: 15px 0;
+    cursor: pointer;
+    position: relative;
+    color: #00bcd4; /* cyan */
+    transition: color 0.3s ease;
+  }
+
+  .faq-question:hover {
+    color: #4dd0e1; /* lighter cyan */
+  }
+
+  .faq-question::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.3rem;
+    transition: transform 0.3s ease;
+    color: #00bcd4; /* cyan */
+  }
+
+  .faq-question.active::after {
+    content: '-';
+    transform: translateY(-50%);
+    color: #4dd0e1; /* lighter cyan */
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    color: #ccc;
+    padding-left: 10px;
+  }
+
+  .faq-answer p {
+    margin: 0 0 15px 0;
+    line-height: 1.5;
+  }
+
+  .faq-answer.show {
+    max-height: 500px;
+    padding-top: 10px;
+  }
+</style>
+
+</head>
+<body>
+
+<section id="faq">
+  <h2>Frequently Asked Questions</h2>
+  
+  <div class="faq-item">
+    <button class="faq-question">What is TV Spree?</button>
+    <div class="faq-answer">
+      <p>TV Spree is a movie streaming platform where you can watch the latest trending movies and trailers.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">How do I watch a movie?</button>
+    <div class="faq-answer">
+      <p>Simply hover over a movie poster to view its trailer or click on the movie title for more information.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">Is there a subscription fee?</button>
+    <div class="faq-answer">
+      <p>Currently, TV Spree offers free streaming for movies and trailers, with no subscription required.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">Is TV Spree suitable for kids?</button>
+    <div class="faq-answer">
+      <p>TV Spree offers a variety of kid-friendly content and parental controls to ensure a safe viewing experience for children.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const questions = document.querySelectorAll('.faq-question');
+
+  questions.forEach(question => {
+    question.addEventListener('click', () => {
+      question.classList.toggle('active');
+      const answer = question.nextElementSibling;
+      if(answer.classList.contains('show')){
+        answer.classList.remove('show');
+      } else {
+        document.querySelectorAll('.faq-answer.show').forEach(openAnswer => {
+          openAnswer.classList.remove('show');
+          openAnswer.previousElementSibling.classList.remove('active');
+        });
+        answer.classList.add('show');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

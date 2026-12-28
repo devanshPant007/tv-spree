@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us</title>
+  <style>
+    /* (Your existing CSS unchanged) */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #000; /* Black background */
+      color: #ddd;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .contact-wrapper {
+      background-color: #121212;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+      max-width: 900px;
+      width: 100%;
+      padding: 40px;
+      display: flex;
+      gap: 50px;
+      color: #eee;
+    }
+    .contact-info {
+      flex: 1;
+    }
+    .contact-info h2 {
+      margin-top: 0;
+      font-weight: 700;
+      font-size: 2rem;
+      color: #fff;
+    }
+    .contact-info p {
+      margin: 10px 0 30px;
+      font-size: 1rem;
+      color: #bbb;
+    }
+    .contact-info strong {
+      color: #fff;
+    }
+    .contact-form {
+      flex: 1;
+      background-color: #1e1e1e;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+    }
+    .contact-form h3 {
+      margin-top: 0;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: #69aaff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-info h3::before,
+    .contact-form h3::before {
+      display: inline-block;
+      font-family: "Font Awesome 5 Free";
+      font-weight: 900;
+      margin-right: 8px;
+    }
+    .contact-info h3::before {
+      content: "\f0e0"; /* envelope icon */
+    }
+    .contact-form h3::before {
+      content: "\f1d8"; /* paper-plane icon */
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+      color: #bbb;
+    }
+    input,
+    textarea {
+      background-color: #222;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      color: #eee;
+      font-size: 1rem;
+      resize: vertical;
+      transition: box-shadow 0.3s ease;
+    }
+    input::placeholder,
+    textarea::placeholder {
+      color: #555;
+    }
+    input:focus,
+    textarea:focus {
+      outline: none;
+      box-shadow: 0 0 6px 2px #3a9bff;
+      background-color: #111;
+    }
+    button {
+      background-color: #3a9bff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+    button:hover {
+      background-color: #2677cc;
+    }
+    button::before {
+      content: "\f1d8";
+      font-family: "Font Awesome 5 Free";
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+    @media (max-width: 700px) {
+      .contact-wrapper {
+        flex-direction: column;
+        padding: 30px 20px;
+      }
+    }
+
+    /* Flash message styling */
+    .flash-message {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .flash-message.success {
+      background-color: #28a745;
+      color: white;
+    }
+    .flash-message.error {
+      background-color: #dc3545;
+      color: white;
+    }
+    .flash-message.info {
+      background-color: #007bff;
+      color: white;
+    }
+  </style>
+
+  <!-- Load Font Awesome for icons -->
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    rel="stylesheet"
+  />
+</head>
+<body>
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <h2>Contact Us</h2>
+      <p>We'd love to hear from you. Reach out with your questions or feedback!</p>
+
+      <h3>Get in Touch</h3>
+      <p>
+        <strong>Email:</strong> support@tvspree.com<br />
+        <strong>Phone:</strong> +91 8445389343<br />
+        <strong>Address:</strong> Bareilly, UttarPradesh
+      </p>
+    </div>
+
+    <div class="contact-form">
+      <h3>Send a Message</h3>
+      <form method="POST" action="{{ url_for('submit_contact') }}">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your full name" required />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="Your email address" required />
+
+        <label for="subject">Subject</label>
+        <input id="subject" name="subject" type="text" placeholder="Topic of your message" required />
+
+        <label for="message">Message</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="5"
+          placeholder="Your message"
+          required
+        ></textarea>
+
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Streaming</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <h1>TV Spree</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('main') }}#trending">Trending Movies</a></li>
+        <li><a href="{{ url_for('faq') }}#faq">FAQ</a></li>
+        <li><a href="{{ url_for('contact') }}#contact">Contact</a></li>
+        {% if user %}
+          <li>Welcome, {{ user }}!</li>
+          <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        {% else %}
+          <li><a href="{{ url_for('login_signup') }}">Login/Signup</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-content">
+      <h2>TV Spree</h2>
+      <p>Unlimited Entertainment</p>
+      <a href="#movies"><button id="browse-movies-btn">Browse Movies</button></a>
+    </div>
+  </section>
+
+  <!-- Search Bar -->
+  <div class="search-bar-container">
+    <input type="text" id="movieSearch" placeholder="Search for movies..." />
+  </div>
+  <div id="search-results-container"></div>
+
+  <!-- Movie Recommendations Section -->
+  <section id="movies">
+    <h2>Trending Movies</h2>
+    <div id="movie-container">
+      <!-- Movie cards go here -->
+    </div>
+  </section>
+
+  <!-- Trending Movies Section -->
+  <section id="trending">
+    <h2>Trending Movies</h2>
+    <div id="trending-movie-container"></div>
+  </section>
+
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 TV Spree. All rights reserved.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
